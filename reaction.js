@@ -1,0 +1,5 @@
+let st='idle',t0,tm,all=[];say('Ready?','Click here to begin. Five rounds.');
+function wait(){st='wait';pad.style.background='#ff6b5e';say('Wait...','Click when it turns green.');tm=setTimeout(()=>{st='go';pad.style.background='#b8ff3c';say('NOW!','');t0=performance.now()},1200+Math.random()*2600)}
+function hit(){if(st==='idle'||st==='next'){if(st==='idle'){all=[];res.textContent=''}wait()}else if(st==='wait'){clearTimeout(tm);st='next';pad.style.background='#f3f3f3';say('Too soon','Click to try that round again.')}
+else if(st==='go'){const ms=Math.round(performance.now()-t0);all.push(ms);pad.style.background='#f3f3f3';if(all.length===5){st='idle';const a=Math.round(all.reduce((x,y)=>x+y)/5);say(a+' ms','That is your average. Click to go again.');res.textContent='Rounds: '+all.join(', ')+'. '+best('reaction',a,true)}else{st='next';say(ms+' ms','Round '+all.length+' of 5. Click for the next one.')}}}
+pad.addEventListener('pointerdown',e=>{e.preventDefault();hit()});addEventListener('keydown',e=>{if(e.key===' '&&!e.repeat){e.preventDefault();hit()}});
